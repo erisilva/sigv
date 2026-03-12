@@ -66,7 +66,7 @@ class User extends Authenticatable
      * Verify if the user is active or not
      *
      */
-    public function hasAccess(): bool
+    public function EstaAtivo(): bool
     {
         return ($this->active == 'y') ? true : false;
     }

@@ -24,9 +24,9 @@
 
     <!-- bootwatch css themes -->
     @if (Auth::guest())
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     @else
-    <link rel="stylesheet" href="{{ asset('css/' . Auth::user()->theme->filename) }}">
+        <link rel="stylesheet" href="{{ asset('css/' . Auth::user()->theme->filename) }}">
     @endif
 
     <!-- Custom css -->
@@ -67,13 +67,6 @@
                                         </a>
                                     </li>
                                 @endcan
-                                @can('log-index')
-                                    <li>
-                                        <a class="dropdown-item" href="{{ route('logs.index') }}">
-                                            <x-icon icon='list' /> {{ __('Logs') }}
-                                        </a>
-                                    </li>
-                                @endcan
                                 @can('situacao-index')
                                     <li>
                                         <a class="dropdown-item" href="{{ route('situacaos.index') }}">
@@ -88,22 +81,19 @@
                                         </a>
                                     </li>
                                 @endcan
-                                <li>
-                                    <a class="dropdown-item" href="#">
-                                        Another action
-                                    </a>
-                                </li>
+                                @can('log-index')
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('logs.index') }}">
+                                            <x-icon icon='list' /> {{ __('Logs') }}
+                                        </a>
+                                    </li>
+                                @endcan
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
                                 <li>
                                     <a class="dropdown-item" href="{{ route('about') }}">
                                         <x-icon icon='info-square' /> {{ __('About') }}
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="#">
-                                        Something else here
                                     </a>
                                 </li>
                             </ul>
@@ -141,7 +131,7 @@
 
                                     <li>
                                         <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault();
-                                                            document.getElementById('logout-form').submit();">
+                                                                document.getElementById('logout-form').submit();">
                                             <x-icon icon='box-arrow-right' /> {{ __('Logout') }}
                                         </a>
                                     </li>
