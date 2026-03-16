@@ -22,7 +22,7 @@
             <div class="row g-3">
 
                 <div class="col-md-4">
-                    <label for="sei" class="form-label">Nº SEI <strong class="text-danger">(*)</strong></label>
+                    <label for="sei" class="form-label">Nº SEI</label>
                     <input type="text" class="form-control @error('sei') is-invalid @enderror" name="sei"
                         value="{{ old('sei') ?? '' }}">
                     @error('sei')
@@ -111,7 +111,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label for="resolutiva" class="form-label">Resolutiva <strong class="text-danger">(*)</strong></label>
+                    <label for="resolutiva" class="form-label">Resolutiva</label>
                     <input type="text" class="form-control @error('resolutiva') is-invalid @enderror" name="resolutiva"
                         value="{{ old('resolutiva') ?? '' }}">
                     @error('resolutiva')

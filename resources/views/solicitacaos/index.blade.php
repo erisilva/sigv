@@ -66,7 +66,7 @@
                     @foreach($solicitacaos as $solicitacao)
                         <tr>
                             <td class="text-nowrap">
-                                {{ $solicitacao->sei }}
+                                {{ $solicitacao->sei ?? '-' }}
                             </td>
                             <td>
                                 {{ $solicitacao->cargo }}
@@ -87,7 +87,7 @@
                                 {{ $solicitacao->situacao->descricao }}
                             </td>
                             <td>
-                                {{ $solicitacao->resolutiva }}
+                                {{ $solicitacao->resolutiva ?? '-' }}
                             </td>
                             <td>
                                 <x-btn-group label='Opções'>

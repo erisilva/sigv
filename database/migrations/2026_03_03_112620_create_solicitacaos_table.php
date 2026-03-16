@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('solicitacaos', function (Blueprint $table) {
             $table->id();
-            $table->string('sei');
+            $table->string('sei')->nullable();
             $table->string('cargo');
             $table->string('unidade');
             $table->string('superintendencia');
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->foreignId('justificativa_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
             $table->text('justificativa_descricao');
             $table->foreignId('situacao_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
-            $table->string('resolutiva');
+            $table->string('resolutiva')->nullable();
             $table->timestamps();
         });
     }

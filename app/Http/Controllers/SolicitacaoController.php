@@ -70,14 +70,14 @@ class SolicitacaoController extends Controller
         $this->authorize('solicitacao-create');
 
         $solicitacao = $request->validate([
-            'sei' => 'required|max:255',
+            'sei' => 'nullable|max:255',
             'cargo' => 'required|max:255',
             'unidade' => 'required|max:255',
             'superintendencia' => 'required|max:255',
             'gestor' => 'required|max:255',
             'justificativa_id' => 'required|exists:justificativas,id',
             'situacao_id' => 'required|exists:situacaos,id',
-            'resolutiva' => 'required|max:255',
+            'resolutiva' => 'nullable|max:255',
             'justificativa_descricao' => 'required|max:900',
         ]);
 
@@ -129,14 +129,14 @@ class SolicitacaoController extends Controller
         $this->authorize('solicitacao-edit');
 
         $solicitacao_data = $request->validate([
-            'sei' => 'required|max:255',
+            'sei' => 'nullable|max:255',
             'cargo' => 'required|max:255',
             'unidade' => 'required|max:255',
             'superintendencia' => 'required|max:255',
             'gestor' => 'required|max:255',
             'justificativa_id' => 'required|exists:justificativas,id',
             'situacao_id' => 'required|exists:situacaos,id',
-            'resolutiva' => 'required|max:255',
+            'resolutiva' => 'nullable|max:255',
             'justificativa_descricao' => 'required|max:900',
         ]);
 
