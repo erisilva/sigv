@@ -176,11 +176,30 @@
                             value="{{ session()->get('solicitacao_resolutiva') }}">
                     </div>
 
+                    <div class="col-md-6">
+                        <label for="servidor_substituido" class="form-label">Servidor Substituído</label>
+                        <input type="text" class="form-control" id="servidor_substituido" name="servidor_substituido"
+                            value="{{ session()->get('solicitacao_servidor_substituido') }}">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="classificacao_id" class="form-label">Classificação da Vaga</label>
+                        <select class="form-select" id="classificacao_id" name="classificacao_id">
+                            <option value="" selected="true">Exibir Todos ...</option>
+                            @foreach($classificacaos as $classificacao)
+                                <option value="{{ $classificacao->id }}"
+                                    @selected(session()->get('solicitacao_classificacao_id') == $classificacao->id)>
+                                    {{ $classificacao->descricao }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
                     <div class="col-12">
                         <button type="submit" class="btn btn-primary btn-sm"><x-icon icon='search' />
                             {{ __('Search') }}</button>
 
-                        <a href="{{ route('solicitacaos.index', ['sei' => '', 'cargo' => '', 'unidade' => '', 'superintendencia' => '', 'gestor' => '', 'justificativa_id' => '', 'situacao_id' => '', 'resolutiva' => '']) }}"
+                        <a href="{{ route('solicitacaos.index', ['sei' => '', 'cargo' => '', 'unidade' => '', 'superintendencia' => '', 'gestor' => '', 'justificativa_id' => '', 'situacao_id' => '', 'resolutiva' => '', 'servidor_substituido' => '', 'classificacao_id' => '']) }}"
                             class="btn btn-secondary btn-sm" role="button"><x-icon icon='stars' /> {{ __('Reset') }}</a>
                     </div>
 

@@ -128,6 +128,39 @@
                     @enderror
                 </div>
 
+                <div class="col-md-6">
+                    {{-- espaço --}}
+                </div>
+
+                <div class="col-md-8">
+                    <label for="servidor_substituido" class="form-label">Servidor Substituído:</label>
+                    <input type="text" class="form-control @error('servidor_substituido') is-invalid @enderror" name="servidor_substituido"
+                        value="{{ old('servidor_substituido') ?? $solicitacao->servidor_substituido }}">
+                    @error('servidor_substituido')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                {{-- Classificação --}}
+                <div class="col-md-4">
+                    <label for="classificacao_id" class="form-label">Classificação da Vaga <strong class="text-danger">(*)</strong></label>
+                    <select class="form-select" id="classificacao_id" name="classificacao_id">
+                        <option value="{{ $solicitacao->classificacao_id }}" selected="true">
+                            &rarr; {{ $solicitacao->classificacao->descricao ?? '' }}
+                        </option>
+                        @foreach($classificacaos as $classificacao)
+                            <option value="{{ $classificacao->id }}" @selected(old('classificacao_id') == $classificacao->id)>
+                                {{ $classificacao->descricao }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @if ($errors->has('classificacao_id'))
+                        <div class="text-danger">
+                            {{ $errors->first('classificacao_id') }}
+                        </div>
+                    @endif
+                </div>
+
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary btn-lg">
                         <x-icon icon='pencil-square' />{{ __('Edit') }}

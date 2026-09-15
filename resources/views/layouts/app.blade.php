@@ -81,6 +81,13 @@
                                         </a>
                                     </li>
                                 @endcan
+                                @can('classificacao-index')
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('classificacaos.index') }}">
+                                            <x-icon icon='table' /> Classificação de Vagas
+                                        </a>
+                                    </li>
+                                @endcan
                                 @can('log-index')
                                     <li>
                                         <a class="dropdown-item" href="{{ route('logs.index') }}">

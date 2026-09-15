@@ -70,6 +70,16 @@
                     <input type="text" class="form-control" name="resolutiva" value="{{ $solicitacao->resolutiva }}" disabled>
                 </div>
 
+                <div class="col-md-4">
+                    <label for="servidor_substituido" class="form-label">Servidor Substituído</label>
+                    <input type="text" class="form-control" name="servidor_substituido" value="{{ $solicitacao->servidor_substituido }}" disabled>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="classificacao_vaga" class="form-label">Classificação da vaga</label>
+                    <input type="text" class="form-control" name="classificacao_vaga" value="{{ $solicitacao->classificacao->descricao }}" disabled>
+                </div>
+
             </div>
 
         </div>

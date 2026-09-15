@@ -17,7 +17,10 @@ class Solicitacao extends Model
         'justificativa_id',
         'justificativa_descricao',
         'situacao_id',
+        'classificacao_id',
         'resolutiva',
+        'servidor_substituido',
+        'justificativa_descricao',
     ];
 
 
@@ -29,6 +32,11 @@ class Solicitacao extends Model
     public function situacao() : BelongsTo
     {
         return $this->belongsTo(Situacao::class);
+    }
+
+    public function classificacao() : BelongsTo
+    {
+        return $this->belongsTo(Classificacao::class);
     }
 
      /**
@@ -63,8 +71,14 @@ class Solicitacao extends Model
         if (!session()->exists('solicitacao_situacao_id')) {
             session(['solicitacao_situacao_id' => '']);
         }
+        if (!session()->exists('solicitacao_classificacao_id')) {
+            session(['solicitacao_classificacao_id' => '']);
+        }
         if (!session()->exists('solicitacao_resolutiva')) {
             session(['solicitacao_resolutiva' => '']);
+        }
+        if (!session()->exists('solicitacao_servidor_substituido')) {
+            session(['solicitacao_servidor_substituido' => '']);
         }
 
         // update session values if the request has a value
@@ -96,8 +110,16 @@ class Solicitacao extends Model
             session(['solicitacao_situacao_id' => $filters['situacao_id'] ?? '']);
         }
 
+        if (Arr::exists($filters, 'classificacao_id')) {
+            session(['solicitacao_classificacao_id' => $filters['classificacao_id'] ?? '']);
+        }
+
         if (Arr::exists($filters, 'resolutiva')) {
             session(['solicitacao_resolutiva' => $filters['resolutiva'] ?? '']);
+        }
+
+        if (Arr::exists($filters, 'servidor_substituido')) {
+            session(['solicitacao_servidor_substituido' => $filters['servidor_substituido'] ?? '']);
         }
 
         // query if session filters are not empty
@@ -129,8 +151,16 @@ class Solicitacao extends Model
             $query->where('situacao_id', session()->get('solicitacao_situacao_id'));
         }
 
+        if (trim(session()->get('solicitacao_classificacao_id')) !== '') {
+            $query->where('classificacao_id', session()->get('solicitacao_classificacao_id'));
+        }
+
         if (trim(session()->get('solicitacao_resolutiva')) !== '') {
             $query->where('resolutiva', 'like', '%' . session()->get('solicitacao_resolutiva') . '%');
+        }
+
+        if (trim(session()->get('solicitacao_servidor_substituido')) !== '') {
+            $query->where('servidor_substituido', 'like', '%' . session()->get('solicitacao_servidor_substituido') . '%');
         }
     }
 }

@@ -129,6 +129,17 @@
                     </td>
                 </tr>
 
+                <tr>
+                    <td colspan="6">
+                        <label for="servidor_substituido"><strong>Servidor Substituído</strong></label>
+                        <div id="servidor_substituido">{{ $row->servidor_substituido }}</div>
+                    </td>
+                    <td colspan="6">
+                        <label for="classificacao"><strong>Classificação</strong></label>
+                        <div id="classificacao">{{ $row->classificacao->descricao }}</div>
+                    </td>
+                </tr>
+
               </tbody>
             </table>
             <br>

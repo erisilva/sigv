@@ -13,6 +13,7 @@ use App\Models\Perpage;
 use App\Models\Justificativa;
 use App\Models\Situacao;
 use App\Models\Log;
+use App\Models\Classificacao;
 
 
 class SolicitacaoController extends Controller
@@ -38,13 +39,16 @@ class SolicitacaoController extends Controller
                     'gestor',
                     'justificativa_id',
                     'situacao_id',
-                    'resolutiva'
+                    'resolutiva',
+                    'classificacao_id',
+                    'servidor_substituido',
                 ]))
                 ->paginate(session('perPage', '5'))
-                ->appends(request(['sei', 'cargo', 'unidade', 'superintendencia', 'gestor', 'justificativa_id', 'situacao_id', 'resolutiva']))
+                ->appends(request(['sei', 'cargo', 'unidade', 'superintendencia', 'gestor', 'justificativa_id', 'situacao_id', 'resolutiva', 'classificacao_id', 'servidor_substituido']))
                 ->withPath(env('APP_URL', null) . '/solicitacaos'),
             'justificativas' => Justificativa::orderBy('descricao')->get(),
             'situacaos' => Situacao::orderBy('descricao')->get(),
+            'classificacaos' => Classificacao::orderBy('descricao')->get(),
             'perpages' => Perpage::orderBy('valor')->get()
         ]);
     }
@@ -58,7 +62,8 @@ class SolicitacaoController extends Controller
 
         return view('solicitacaos.create', [
             'justificativas' => Justificativa::orderBy('descricao')->get(),
-            'situacaos' => Situacao::orderBy('descricao')->get()
+            'situacaos' => Situacao::orderBy('descricao')->get(),
+            'classificacaos' => Classificacao::orderBy('descricao')->get()
         ]);
     }
 
@@ -77,8 +82,10 @@ class SolicitacaoController extends Controller
             'gestor' => 'required|max:255',
             'justificativa_id' => 'required|exists:justificativas,id',
             'situacao_id' => 'required|exists:situacaos,id',
+            'classificacao_id' => 'required|exists:classificacaos,id',
             'resolutiva' => 'nullable|max:255',
-            'justificativa_descricao' => 'required|max:900',
+            'servidor_substituido' => 'nullable|max:255',
+            'justificativa_descricao' => 'nullable|max:900'
         ]);
 
         $new_solicitacao = Solicitacao::create($solicitacao);
@@ -117,7 +124,8 @@ class SolicitacaoController extends Controller
         return view('solicitacaos.edit', [
             'solicitacao' => $solicitacao,
             'justificativas' => Justificativa::orderBy('descricao')->get(),
-            'situacaos' => Situacao::orderBy('descricao')->get()
+            'situacaos' => Situacao::orderBy('descricao')->get(),
+            'classificacaos' => Classificacao::orderBy('descricao')->get()
         ]);
     }
 
@@ -136,8 +144,10 @@ class SolicitacaoController extends Controller
             'gestor' => 'required|max:255',
             'justificativa_id' => 'required|exists:justificativas,id',
             'situacao_id' => 'required|exists:situacaos,id',
+            'classificacao_id' => 'required|exists:classificacaos,id',
             'resolutiva' => 'nullable|max:255',
-            'justificativa_descricao' => 'required|max:900',
+            'servidor_substituido' => 'nullable|max:255',
+            'justificativa_descricao' => 'nullable|max:900'
         ]);
 
         $solicitacao->update($solicitacao_data);
@@ -207,6 +217,8 @@ class SolicitacaoController extends Controller
                         'justificativa_id',
                         'situacao_id',
                         'resolutiva',
+                        'servidor_substituido',
+                        'classificacao_id'
                     ]));
 
         $list = $solicitacaos->get()->toArray();
@@ -247,6 +259,8 @@ class SolicitacaoController extends Controller
                             'justificativa_id',
                             'situacao_id',
                             'resolutiva',
+                            'servidor_substituido',
+                            'classificacao_id'
                         ]))->get()
         ])->download(__('Solicitações') . '_' . date("Y-m-d H:i:s") . '.pdf');
     }
@@ -258,7 +272,7 @@ class SolicitacaoController extends Controller
     {
         $this->authorize('solicitacao-export');
 
-        return Excel::download(new SolicitacaosExport(request(['sei', 'cargo', 'unidade', 'superintendencia', 'gestor', 'justificativa_id', 'situacao_id', 'resolutiva'])),  'Solicitações_' .  date("Y-m-d H:i:s") . '.xlsx', \Maatwebsite\Excel\Excel::XLSX);
+        return Excel::download(new SolicitacaosExport(request(['sei', 'cargo', 'unidade', 'superintendencia', 'gestor', 'justificativa_id', 'situacao_id', 'resolutiva', 'servidor_substituido', 'classificacao_id'])),  'Solicitações_' .  date("Y-m-d H:i:s") . '.xlsx', \Maatwebsite\Excel\Excel::XLSX);
     }
 
 

@@ -119,6 +119,32 @@
                     @enderror
                 </div>
 
+                <div class="col-md-6">
+                    {{-- espaço --}}
+                </div>
+
+                <div class="col-md-8">
+                    <label for="servidor_substituido" class="form-label">Servidor Substituído</label>
+                    <input type="text" class="form-control" name="servidor_substituido" value="{{ old('servidor_substituido') ?? '' }}">
+                </div>
+
+                {{-- Classificação --}}
+                <div class="col-md-4">
+                    <label for="classificacao_id" class="form-label">Classificação da Vaga</label>
+                    <select class="form-select" id="classificacao_id" name="classificacao_id">
+                        @foreach($classificacaos as $classificacao)
+                            <option value="{{ $classificacao->id }}" @selected(old('classificacao_id', 1) == $classificacao->id)>
+                                {{ $classificacao->descricao }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @if ($errors->has('classificacao_id'))
+                        <div class="text-danger">
+                            {{ $errors->first('classificacao_id') }}
+                        </div>
+                    @endif
+                </div>
+
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary btn-lg"><x-icon icon='plus-circle' /> {{ __('Save') }}</button>
                     <hr class="border border-primary">

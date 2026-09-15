@@ -8,6 +8,7 @@ use App\Http\Controllers\LogController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SituacaoController;
 use App\Http\Controllers\JustificativaController;
+use App\Http\Controllers\ClassificacaoController;
 use App\Http\Controllers\SolicitacaoController;
 use App\Http\Middleware\EstaAtivo;
 
@@ -84,6 +85,14 @@ Route::get('/justificativas/export/csv', [JustificativaController::class, 'expor
 Route::get('/justificativas/export/pdf', [JustificativaController::class, 'exportpdf'])->name('justificativas.export.pdf')->middleware(['auth', EstaAtivo::class]); // Export PDF
 
 Route::resource('/justificativas', JustificativaController::class)->middleware(['auth', EstaAtivo::class]);
+
+# Classificação da Vaga::class
+
+Route::get('/classificacaos/export/csv', [ClassificacaoController::class, 'exportcsv'])->name('classificacaos.export.csv')->middleware(['auth', EstaAtivo::class]); // Export CSV
+
+Route::get('/classificacaos/export/pdf', [ClassificacaoController::class, 'exportpdf'])->name('classificacaos.export.pdf')->middleware(['auth', EstaAtivo::class]); // Export PDF
+
+Route::resource('/classificacaos', ClassificacaoController::class)->middleware(['auth', EstaAtivo::class]);
 
 # Solicitacao::class
 

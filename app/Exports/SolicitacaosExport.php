@@ -41,10 +41,13 @@ class SolicitacaosExport implements FromQuery, WithHeadings
                         'justificativas.descricao as justificativa',
                         'solicitacaos.justificativa_descricao',
                         'situacaos.descricao as situacao',
-                        'solicitacaos.resolutiva'
+                        'solicitacaos.resolutiva',
+                        'solicitacaos.servidor_substituido',
+                        'classificacaos.descricao as classificacao'
                     )
             ->join('justificativas', 'justificativas.id', '=', 'solicitacaos.justificativa_id')
             ->join('situacaos', 'situacaos.id', '=', 'solicitacaos.situacao_id')
+            ->join('classificacaos', 'classificacaos.id', '=', 'solicitacaos.classificacao_id')
             ->orderBy('solicitacaos.sei', 'asc')
             ->filter($this->filter);
     }
@@ -60,7 +63,9 @@ class SolicitacaosExport implements FromQuery, WithHeadings
             "Justificativa",
             "Descrição da Justificativa",
             "Situação",
-            "Resolutiva"
+            "Resolutiva",
+            "Servidor Substituído",
+            "Classificação"
         ];
     }
 }

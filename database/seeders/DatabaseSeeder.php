@@ -34,6 +34,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call(JustificativaSeeder::class);
 
+        //$this->call(ClassificacaoSeeder::class); essa seeder é escutada logo apos a criação de sua tabe
+
 
 
 
@@ -41,5 +43,7 @@ class DatabaseSeeder extends Seeder
 
 
         $this->call(Acl::class);
+
+        $this->call(Update2026setembro::class);
     }
 }
