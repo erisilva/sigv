@@ -10,6 +10,7 @@ use Illuminate\Pagination\Paginator;
 use App\Models\Permission;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\URL;
 
 
 class AppServiceProvider extends ServiceProvider
@@ -30,7 +31,7 @@ class AppServiceProvider extends ServiceProvider
 
         Model::automaticallyEagerLoadRelationships( );
 
-        //URL::forceScheme('https'); // linux
+        URL::forceScheme('https'); // linux
 
         if (!App::runningInConsole()) {
             foreach ($this->listPermissions() as $permission) {
